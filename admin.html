@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        
+        <!-- Заголовок -->
+        <title>Админ панель - BeatStore</title>
+    
+        <!-- Описание (не обязательно, но полезно для локального индексирования или закладок) -->
+        <meta name="description" content="Административная панель управления битами, пользователями и заказами на платформе BeatStore.">
+    
+        <!-- Запрет индексации админки (очень важно!) -->
+        <meta name="robots" content="noindex, nofollow">
+    
+        <!-- Безопасность: запрет встраивания в iframe (защита от clickjacking) -->
+        <meta http-equiv="X-Frame-Options" content="DENY">
+    
+        <!-- Безопасность: Content Security Policy (базовая — можно расширить) -->
+        <!-- Пример: разрешить скрипты только с текущего домена и Google Fonts -->
+        <meta http-equiv="Content-Security-Policy" 
+              content="default-src 'self'; 
+                       script-src 'self' 'unsafe-inline'; 
+                       style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
+                       font-src 'self' https://fonts.gstatic.com; 
+                       img-src 'self' data:; 
+                       connect-src 'self';">
+    
+        <!-- Запрет кэширования админки (чтобы не отображалась после выхода) -->
+        <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, private">
+        <meta http-equiv="Pragma" content="no-cache">
+        <meta http-equiv="Expires" content="0">
+    
+        <!-- Современный режим рендеринга (IE устарел, но на всякий случай) -->
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+        <!-- Open Graph (необязательно, но если кто-то скопирует ссылку — не будет утечки данных) -->
+        <meta property="og:title" content="BeatStore Admin Panel">
+        <meta property="og:description" content="Закрытая административная панель. Доступ запрещён.">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://beatstore.com/admin/">
+        <meta property="og:image" content="https://beatstore.com/images/admin-lock.png"> <!-- можно иконку замка -->
+    
+        <!-- Фавикон (рекомендуется добавить реальные файлы) -->
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
+        <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    
+        <!-- Стили -->
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="css/admin.css">
+    
+        <!-- Google Fonts (исправлены лишние пробелы в URL) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    </head>
+<body class="admin-body">
+    <header class="admin-header">
+        <div class="container">
+            <div class="admin-header-content">
+                <div class="admin-logo">
+                    <h1>BeatStore Admin</h1>
+                </div>
+                <div class="admin-header-actions">
+                    <span id="adminUserName">Загрузка...</span>
+                    <button class="btn btn-outline" onclick="window.location.href='index.html'">На сайт</button>
+                    <button class="btn btn-outline" id="adminLogout">Выйти</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <nav class="admin-nav">
+                <a href="#dashboard" class="admin-nav-link active" onclick="showSection('dashboard')" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    Дашборд
+                </a>
+                <a href="#beats" class="admin-nav-link" onclick="showSection('beats')" data-section="beats">
+                    <span class="nav-icon">🎵</span>
+                    Биты
+                </a>
+                <a href="#users" class="admin-nav-link" onclick="showSection('users')" data-section="users">
+                    <span class="nav-icon">👥</span>
+                    Пользователи
+                </a>
+                <a href="#orders" class="admin-nav-link" onclick="showSection('orders')" data-section="orders">
+                    <span class="nav-icon">📦</span>
+                    Заказы
+                </a>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="admin-section active">
+                <div class="admin-section-header">
+                    <h2>Дашборд</h2>
+                    <p>Обзор основных показателей</p>
+                </div>
+
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <div class="stat-icon">🎵</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalBeats">0</div>
+                            <div class="stat-label">Всего битов</div>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalUsers">0</div>
+                            <div class="stat-label">Пользователей</div>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalOrders">0</div>
+                            <div class="stat-label">Заказов</div>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalRevenue">0 $</div>
+                            <div class="stat-label">Выручка</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-recent-section">
+                    <h3>Последние заказы</h3>
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Пользователь</th>
+                                    <th>Сумма</th>
+                                    <th>Дата</th>
+                                    <th>Статус</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentOrdersTable">
+                                <tr>
+                                    <td colspan="5">Загрузка...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Beats Management Section -->
+            <section id="beats" class="admin-section">
+                <div class="admin-section-header">
+                    <h2>Управление битами</h2>
+                    <button class="btn btn-primary" onclick="showAddBeatModal()">Добавить бит</button>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Жанр</th>
+                                <th>BPM</th>
+                                <th>Цена</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="beatsTable">
+                            <tr>
+                                <td colspan="6">Загрузка...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Users Management Section -->
+            <section id="users" class="admin-section">
+                <div class="admin-section-header">
+                    <h2>Управление пользователями</h2>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Имя</th>
+                                <th>Email</th>
+                                <th>Роль</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <tr>
+                                <td colspan="5">Загрузка...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Orders Management Section -->
+            <section id="orders" class="admin-section">
+                <div class="admin-section-header">
+                    <h2>Управление заказами</h2>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Пользователь</th>
+                                <th>Сумма</th>
+                                <th>Дата</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable">
+                            <tr>
+                                <td colspan="5">Загрузка...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Beat Modal -->
+    <div class="modal" id="addBeatModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Добавить новый бит</h3>
+                <button class="close-btn" onclick="closeModal('addBeatModal')">&times;</button>
+            </div>
+            <form id="addBeatForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="beatTitle">Название</label>
+                        <input type="text" id="beatTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="beatArtist">Исполнитель</label>
+                        <input type="text" id="beatArtist" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="beatGenre">Жанр</label>
+                        <select id="beatGenre" required>
+                            <option value="">Выберите жанр</option>
+                            <option value="Hip-Hop">Hip-Hop</option>
+                            <option value="Trap">Trap</option>
+                            <option value="R&B">R&B</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="beatPrice">Цена ($)</label>
+                        <input type="number" id="beatPrice" min="0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="beatBpm">BPM</label>
+                        <input type="number" id="beatBpm" min="60" max="200" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="beatKey">Тональность</label>
+                        <input type="text" id="beatKey" required placeholder="C, Am, etc.">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Добавить бит</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Beat Modal -->
+    <div class="modal" id="editBeatModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Редактировать бит</h3>
+                <button class="close-btn" onclick="closeModal('editBeatModal')">&times;</button>
+            </div>
+            <form id="editBeatForm">
+                <input type="hidden" id="editBeatId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editBeatTitle">Название</label>
+                        <input type="text" id="editBeatTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editBeatArtist">Исполнитель</label>
+                        <input type="text" id="editBeatArtist" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editBeatGenre">Жанр</label>
+                        <select id="editBeatGenre" required>
+                            <option value="">Выберите жанр</option>
+                            <option value="Hip-Hop">Hip-Hop</option>
+                            <option value="Trap">Trap</option>
+                            <option value="R&B">R&B</option>
+                        </select>
+                    </div>
+                            <div class="form-group">
+                                <label for="editBeatPrice">Цена ($)</label>
+                                <input type="number" id="editBeatPrice" min="0" required>
+                            </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editBeatBpm">BPM</label>
+                        <input type="number" id="editBeatBpm" min="60" max="200" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editBeatKey">Тональность</label>
+                        <input type="text" id="editBeatKey" required placeholder="C, Am, etc.">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Сохранить изменения</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+</html>

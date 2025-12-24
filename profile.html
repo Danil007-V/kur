@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+        <!--  Заголовок -->
+        <title>Профиль — BeatStore</title>
+    
+        <!--  Описание (для закладок / истории браузера) -->
+        <meta name="description" content="Личный кабинет пользователя на BeatStore: история покупок, настройки профиля, управление аккаунтом.">
+    
+        <!--  ЗАПРЕТ ИНДЕКСАЦИИ (обязательно для личного кабинета!) -->
+        <meta name="robots" content="noindex, nofollow">
+        <meta name="googlebot" content="noindex, nofollow">
+    
+        <!-- 🛡 Безопасность -->
+        <meta http-equiv="X-Frame-Options" content="DENY">
+        <meta http-equiv="X-Content-Type-Options" content="nosniff">
+        <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    
+        <!--  Запрет кэширования (чтобы профиль не сохранялся после выхода) -->
+        <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, private">
+        <meta http-equiv="Pragma" content="no-cache">
+        <meta http-equiv="Expires" content="0">
+    
+        <!--  Тема и мобильные улучшения -->
+        <meta name="theme-color" content="#2563eb">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+        <!--  Фавиконы -->
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
+        <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    
+        <!--  PWA (опционально, но удобно) -->
+        <link rel="manifest" href="manifest.json">
+    
+        <!--  Стили -->
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="/css/profile.css">
+    
+        <!--  Google Fonts (ИСПРАВЛЕНО: убраны лишние пробелы!) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    </head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>BeatStore</h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <a href="catalog.html" class="nav-link">Каталог</a>
+                    <a href="about.html" class="nav-link">О нас</a>
+                    <a href="contact.html" class="nav-link">Контакты</a>
+                </nav>
+                <div class="mobile-menu" id="mobileMenu">
+                    <nav class="nav">
+                        <a href="index.html" class="nav-link" onclick="closeMobileMenu()">Главная</a>
+                        <a href="catalog.html" class="nav-link" onclick="closeMobileMenu()">Каталог</a>
+                        <a href="about.html" class="nav-link" onclick="closeMobileMenu()">О нас</a>
+                        <a href="contact.html" class="nav-link" onclick="closeMobileMenu()">Контакты</a>
+                    </nav>
+                </div>
+                <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+                <div class="header-actions">
+                    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <div class="cart-icon" onclick="toggleCart()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="m1 1 4 4 2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    <div class="auth-buttons" id="authButtons">
+                        <button class="btn btn-outline" onclick="showLoginModal()">Войти</button>
+                        <button class="btn btn-primary" onclick="showRegisterModal()">Регистрация</button>
+                    </div>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <button class="btn btn-outline" onclick="showProfile()">Профиль</button>
+                        <button class="btn btn-outline" onclick="logout()">Выйти</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="profile-header">
+        <div class="container">
+            <div class="profile-header-content">
+                <div class="profile-avatar-large" id="userInitialsLarge">U</div>
+                <div class="profile-header-info">
+                    <h1 id="profileNameHeader">Пользователь</h1>
+                    <p id="profileEmailHeader">user@example.com</p>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-primary" onclick="window.location.href='index.html'">На главную</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-main" style="padding-top: 0;">
+        <div class="container">
+            <div class="admin-layout" style="flex-direction: row; min-height: auto;">
+                <!-- Sidebar -->
+                <aside class="admin-sidebar" style="width: 250px; padding: 1.5rem 0;">
+                    <ul class="admin-nav">
+                        <li><a href="#" class="admin-nav-link active" data-tab="overview">Обзор</a></li>
+                        <li><a href="#" class="admin-nav-link" data-tab="purchases">Покупки</a></li>
+                        <li><a href="#" class="admin-nav-link" data-tab="settings">Настройки</a></li>
+                    </ul>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="admin-main" style=" flex: 1;">
+                    <!-- Overview Tab -->
+                    <div class="admin-section active" id="overview">
+                        <div class="admin-section-header">
+                            <h2>Обзор профиля</h2>
+                        </div>
+
+                        <div class="admin-stats-grid">
+                            <div class="admin-stat-card">
+                                <div class="stat-icon">🛒</div>
+                                <div class="stat-info">
+                                    <div class="stat-number" id="totalPurchases">0</div>
+                                    <div class="stat-label">Всего покупок</div>
+                                </div>
+                            </div>
+                            <div class="admin-stat-card">
+                                <div class="stat-icon">$</div>
+                                <div class="stat-info">
+                                    <div class="stat-number" id="totalSpent">$0</div>
+                                    <div class="stat-label">Потрачено</div>
+                                </div>
+                            </div>
+                            <div class="admin-stat-card">
+                                <div class="stat-icon">🎧</div>
+                                <div class="stat-info">
+                                    <div class="stat-number" id="favoriteGenre">—</div>
+                                    <div class="stat-label">Любимый жанр</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="admin-recent-section">
+                            <h3>Последние покупки</h3>
+                            <div class="admin-table-container">
+                                <table class="admin-table" id="recentPurchasesTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Бит</th>
+                                            <th>Жанр</th>
+                                            <th>Дата</th>
+                                            <th>Цена</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentPurchasesList">
+                                        <!-- Заполняется JS -->
+                                        <tr><td colspan="4" style="text-align: center; color: var(--text-muted);">Нет покупок</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Purchases Tab -->
+                    <div class="admin-section" id="purchases">
+                        <div class="admin-section-header">
+                            <h2>История покупок</h2>
+                        </div>
+
+                        <div class="admin-filters">
+                            <select id="purchaseFilter" class="btn-outline" style="background: var(--bg-secondary); width: auto;">
+                                <option value="all">Все покупки</option>
+                                <option value="this-month">Этот месяц</option>
+                                <option value="last-month">Прошлый месяц</option>
+                                <option value="this-year">Этот год</option>
+                            </select>
+                        </div>
+
+                        <div class="admin-table-container">
+                            <table class="admin-table" id="purchasesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Бит</th>
+                                        <th>Продюсер</th>
+                                        <th>Жанр</th>
+                                        <th>Дата</th>
+                                        <th>Цена</th>
+                                        <th>Действия</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="purchasesList">
+                                    <!-- Заполняется JS -->
+                                    <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Нет данных</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div class="admin-section" id="settings">
+                        <div class="admin-section-header">
+                            <h2>Настройки профиля</h2>
+                        </div>
+
+                        <form id="settingsForm">
+                            <div class="form-group">
+                                <label for="settingsName">Имя</label>
+                                <input type="text" id="settingsName" name="name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="settingsEmail">Email</label>
+                                <input type="email" id="settingsEmail" name="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="currentPassword">Текущий пароль</label>
+                                <input type="password" id="currentPassword" name="currentPassword" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">Новый пароль</label>
+                                <input type="password" id="newPassword" name="newPassword" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Подтвердите пароль</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" class="form-control">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                        </form>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BeatStore</h3>
+                    <p>Лучшие биты для ваших треков</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="contact.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="help.html">Помощь</a></li>
+                        <li><a href="terms.html">Условия использования</a></li>
+                        <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>Email: hatredbeatz@mail.ru</p>
+                    <p>Телефон: +7 (929) 202-27-05</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BeatStore. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Reuse existing modals and cart from main site -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <button class="close-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <p class="empty-cart">Корзина пуста</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Итого: <span id="cartTotal">0</span> $</strong>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="checkout()">Оформить заказ</button>
+        </div>
+    </div>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Вход</h3>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Регистрация</h3>
+                <button class="close-btn" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Имя</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Пароль</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" preload="metadata"></audio>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/utils.js"></script>
+
+    <script>
+        // Переключение вкладок профиля
+        document.querySelectorAll('.admin-nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const tab = this.getAttribute('data-tab');
+
+                // Убираем активный класс у всех
+                document.querySelectorAll('.admin-nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+
+                // Добавляем активный класс текущему
+                this.classList.add('active');
+                document.getElementById(tab).classList.add('active');
+            });
+        });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileOverlay');
+            const hamburger = document.getElementById('hamburger');
+            menu.classList.toggle('open');
+            overlay.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileOverlay');
+            const hamburger = document.getElementById('hamburger');
+            menu.classList.remove('open');
+            overlay.classList.remove('active');
+            hamburger.classList.remove('active');
+        }
+    </script>
+</body>
+</html>

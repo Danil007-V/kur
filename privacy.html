@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!--  Title & Description (SEO) -->
+    <title>Политика конфиденциальности — BeatStore</title>
+    <meta name="description" content="Политика конфиденциальности BeatStore: сбор, обработка и защита личных данных пользователей. GDPR compliant.">
+    <meta name="keywords" content="политика конфиденциальности beatstore, защита данных, GDPR, личные данные, privacy policy, hatred beatz privacy">
+    <meta name="author" content="BeatStore">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://beatstore.com/privacy.html">
+
+    <!--  Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Политика конфиденциальности — BeatStore">
+    <meta property="og:description" content="Защита и обработка личных данных пользователей. Соответствуем требованиям GDPR.">
+    <meta property="og:url" content="https://beatstore.com/privacy.html">
+    <meta property="og:image" content="https://beatstore.com/images/privacy-og.jpg">
+    <meta property="og:site_name" content="BeatStore">
+    <meta property="og:locale" content="ru_RU">
+
+    <!--  Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Политика конфиденциальности BeatStore">
+    <meta name="twitter:description" content="Защита личных данных и соответствие требованиям GDPR.">
+    <meta name="twitter:image" content="https://beatstore.com/images/privacy-og.jpg">
+
+    <!--  Фавиконы -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+
+    <!-- 🙌 Стили -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="styles/privacy.css">
+
+    <!--  Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>BeatStore</h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <a href="catalog.html" class="nav-link">Каталог</a>
+                    <a href="about.html" class="nav-link">О нас</a>
+                    <a href="contact.html" class="nav-link">Контакты</a>
+                </nav>
+                <div class="header-actions">
+                    <div class="cart-icon" onclick="toggleCart()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="m1 1 4 4 2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    <div class="auth-buttons" id="authButtons">
+                        <button class="btn btn-outline" onclick="showLoginModal()">Войти</button>
+                        <button class="btn btn-primary" onclick="showRegisterModal()">Регистрация</button>
+                    </div>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <button class="btn btn-outline" onclick="showProfile()">Профиль</button>
+                        <button class="btn btn-outline" onclick="logout()">Выйти</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="privacy-hero">
+                <h1>Политика конфиденциальности</h1>
+                <p class="hero-subtitle">Как мы обрабатываем и защищаем вашу личную информацию</p>
+            </section>
+
+            <section class="privacy-content">
+                <div class="last-updated">
+                    <p><strong>Последнее обновление:</strong> 5 декабря 2024 года</p>
+                </div>
+
+                <div class="privacy-sections">
+
+                    <!-- Раздел 1: Общая информация -->
+                    <div class="privacy-section">
+                        <h2>1. Общая информация</h2>
+                        <div class="privacy-text">
+                            <p>Настоящая Политика конфиденциальности (далее — "Политика") регулирует сбор, обработку и хранение персональных данных пользователей платформы BeatStore (далее — "Платформа").</p>
+
+                            <p>BeatStore уважает конфиденциальность своих пользователей и стремится обеспечивать высокий уровень защиты персональных данных в соответствии с законодательством Российской Федерации и международными стандартами (включая GDPR).</p>
+
+                            <p>Используя нашу платформу, вы соглашаетесь с настоящей Политикой.</p>
+                        </div>
+                    </div>
+
+                    <!-- Раздел 2: Сбор информации -->
+                    <div class="privacy-section">
+                        <h2>2. Сбор информации</h2>
+                        <div class="privacy-text">
+                            <h3>2.1. Информация, предоставляемая пользователем</h3>
+                            <p>Мы собираем информацию, которую вы предоставляете нам напрямую:</p>
+                            <ul>
+                                <li><strong>Личные данные:</strong> имя, email адрес, адрес доставки</li>
+                                <li><strong>Данные аккаунта:</strong> логин, пароль (шифруется)</li>
+                                <li><strong>Платежная информация:</strong> данные платежных систем (не хранятся на наших серверах)</li>
+                                <li><strong>Коммуникации:</strong> сообщения в поддержку, отзывы, жалобы</li>
+                            </ul>
+
+                            <h3>2.2. Автоматически собираемая информация</h3>
+                            <p>При использовании платформы мы автоматически собираем:</p>
+                            <ul>
+                                <li><strong>Техническая информация:</strong> IP адрес, тип устройства, браузер, ОС</li>
+                                <li><strong>Данные о действиях:</strong> просмотр страниц, время пребывания, клики</li>
+                                <li><strong>Cookies:</strong> для улучшения пользовательского опыта</li>
+                                <li><strong>Локационные данные:</strong> для определения региона (при согласии)</li>
+                            </ul>
+
+                            <h3>2.3. Использование cookies</h3>
+                            <p>Мы используем cookies для:</p>
+                            <ul>
+                                <li>Аутентификации пользователей</li>
+                                <li>Сохранения корзины покупок</li>
+                                <li>Статистики посещаемости</li>
+                                <li>Персонализации контента</li>
+                            </ul>
+                            <p>Вы можете отказаться от cookies в настройках браузера.</p>
+                        </div>
+                    </div>
+
+                    <!-- Раздел 3: Цели обработки данных -->
+                    <div class="privacy-section">
+                        <h2>3. Цели обработки данных</h2>
+                        <div class="privacy-text">
+                            <p>Мы собираем и обрабатываем ваши данные для следующих целей:</p>
+
+                            <h3>3.1. Предоставление услуг</h3>
+                            <ul>
+                                <li>Регистрация аккаунта и аутентификация</li>
+                                <li>Обработка покупок и заказов</li>
+                                <li>Доставка цифровых товаров</li>
+                                <li>Предоставление технической поддержки</li>
+                            </ul>
+
+                            <h3>3.2. Улучшение сервиса</h3>
+                            <ul>
+                                <li>Анализ поведения пользователей</li>
+                                <li>Персонализация рекомендаций</li>
+                                <li>Разработка новых функций</li>
+                                <li>Улучшение пользовательского интерфейса</li>
+                            </ul>
+
+                            <h3>3.3. Маркетинг</h3>
+                            <ul>
+                                <li>Рассылка информационных материалов</li>
+                                <li>Рекомендации по продуктам</li>
+                                <li>Уведомления о новых релизах</li>
+                                <li>Промо-кампании и скидки</li>
+                            </ul>
+
+                            <h3>3.4. Юридические цели</h3>
+                            <ul>
+                                <li>Защита прав и интересов
+                                <li>Проверки, аудит, отчетность</li>
+                                <li>Соответствие законодательству</li>
+                                <li>Разрешение споров</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Раздел 4: Передача данных -->
+                    <div class="privacy-section">
+                        <h2>4. Передача данных третьим лицам</h2>
+                        <div class="privacy-text">
+                            <h3>4.1. Общие принципы</h3>
+                            <p>Мы не продаем и не передаем ваши персональные данные третьим лицам для коммерческих целей. Ваши данные могут быть переданы только в следующих случаях:</p>
+
+                            <h3>4.2. Сервис-провайдеры</h3>
+                            <p>Для работы платформы мы сотрудничаем с:</p>
+                            <ul>
+                                <li><strong>Платежные системы:</strong> для обработки платежей (Stripe, PayPal, ЮKassa)</li>
+                                <li><strong>Хостинг провайдеры:</strong> для размещения данных и обеспечения работы сайта</li>
+                                <li><strong>Email-сервисы:</strong> для отправки писем и рассылок</li>
+                                <li><strong>Аналитика:</strong> Google Analytics, Яндекс.Метрика</li>
+                            </ul>
+
+                            <h3>4.3. Юридические требования</h3>
+                            <p>Мы можем раскрыть вашу информацию если:</p>
+                            <ul>
+                                <li>Это требуется по закону или постановлению суда</li>
+                                <li>Необходимо для защиты прав и безопасности</li>
+                                <li>Получено ваше явное согласие</li>
+                                <li>Это необходимо для предотвращения мошенничества</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Раздел 5: Безопасность данных -->
+                    <div class="privacy-section">
+                        <h2>5. Безопасность данных</h2>
+                        <div class="privacy-text">
+                            <h3>5.1. Меры защиты</h3>
+                            <p>Мы применяем современные меры безопасности для защиты ваших данных:</p>
+                            <ul>
+                                <li><strong>Шифрование:</strong> SSL/TLS шифрование для передачи данных</li>
+                                <li><strong>Пароли:</strong> хранение хешей паролей с солью</li>
+                                <li><strong>Мониторинг:</strong> круглосуточный контроль безопасности</li>
+                                <li><strong>Резервные копии:</strong> регулярное резервное копирование</li>
+                                <li><strong>Обновления:</strong> своевременное обновление ПО</li>
+                            </ul>
+
+                            <h3>5.2. Хранение данных</h3>
+                            <p>Ваши данные хранятся на защищенных серверах в соответствии со стандартами безопасности. Финансовые данные не хранятся на наших серверах.</p>
+
+                            <h3>5.3. Гарантии безопасности</h3>
+                            <p>Хотя мы стремимся максимально защитить ваши данные, ни один метод передачи через интернет не является абсолютно безопасным. Мы не можем гарантировать абсолютную безопасность.</p>
+                        </div>
+                    </div>
+
+                    <!-- Раздел 6: Права пользователей -->
+                    <div class="privacy-section">
+                        <h2>6. Права пользователей</h2>
+                        <div class="privacy-text">
+                            <h3>6.1. Общие права</h3>
+                            <p>Согласно законодательству, вы имеете право на:</p>
+                            <ul>
+                                <li><strong>Доступ:</strong> получение информации о обработке ваших данных</li>
+                                <li><strong>Исправление:</strong> изменение или обновление персональных данных</li>
+                                <li><strong>Удаление:</strong> удаление вашего аккаунта и связанных данных</li>
+                                <li><strong>Перенос:</strong> экспорт данных в машиночитаемом формате</li>
+                                <li><strong>Ограничение:</strong> ограничение обработки определенных данных</li>
+                                <li><strong>Отзыв согласия:</strong> отказ от подписок и маркетинговых рассылок</li>
+                            </ul>
+
+                            <h3>6.2. Как воспользоваться правами</h3>
+                            <p>Для реализации прав:</p>
+                            <ul>
+                                <li>Обратитесь в поддержку по email: privacy@beatstore.com</li>
+                                <li>Используйте настройки профиля на платформе</li>
+                                <li>Оформите запрос в письменной форме</li>
+                            </ul>
+                            <p>Срок рассмотрения запроса — до 30 календарных дней.</p>
+
+                            <h3>6.3. Отказ от маркетинговых рассылок</h3>
+                            <p>Вы можете отказаться от получения маркетинговых писем в любой момент:</p>
+                            <ul>
+                                <li>Перейдя по ссылке "Отписаться" в письме</li>
+                                <li>Сняв галочку в настройках профиля</li>
+                                <li>Связавшись с нами напрямую</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Раздел 7: Обработка данных детей -->
+                    <div class="privacy-section">
+                        <h2>7. Обработка данных детей</h2>
+                        <div class="privacy-text">
+                            <p>Наша платформа не предназначена для детей младше 18 лет. Мы не собираем намеренно информацию от детей младше этих возрастов.</p>
+
+                            <p>Если мы узнаем, что у нас есть данные о ребенка младше 18 лет, мы незамедлительно удалим такую информацию. Если вы являетесь родителем или опекуном и знаете, что ваш ребенок предоставил нам персональные данные, пожалуйста, свяжитесь с нами.</p>
+                        </div>
+                    </div>
+
+                    <!-- Раздел 8: Международные аспекты -->
+                    <div class="privacy-section">
+                        <h2>8. Международная передача данных</h2>
+                        <div class="privacy-text">
+                            <p>Ваша информация может быть передана и обработана в любой стране, где у нас есть объекты или сервис-провайдеры. Мы гарантируем, что такие передачи соответствуют применимому законодательству.</p>
+
+                            <p>Для пользователей из Европейского Союза: передача данных осуществляется с использованием стандартных контрактных положений, утвержденных Европейской комиссией.</p>
+                        </div>
+                    </div>
+
+                    <!-- Раздел 9: Изменения политики -->
+                    <div class="privacy-section">
+                        <h2>9. Изменения политики</h2>
+                        <div class="privacy-text">
+                            <p>Мы можем обновлять настоящую Политику конфиденциальности время от времени. О существенных изменениях мы уведомим вас:</p>
+                            <ul>
+                                <li>По email (если у нас есть ваш адрес)</li>
+                                <li>Через уведомление на платформе</li>
+                                <li>Через обновление даты "Последнее обновление"</li>
+                            </ul>
+
+                            <p>Продолжение использования платформы после изменений означает ваше согласие с обновленной Политикой.</p>
+                        </div>
+                    </div>
+
+                    <!-- Раздел 10: Контакты -->
+                    <div class="privacy-section">
+                        <h2>10. Контакты</h2>
+                        <div class="privacy-text">
+                            <p>Если у вас есть вопросы по настоящей Политике конфиденциальности или обработке ваших данных:</p>
+
+                            <div class="contact-details">
+                                <p><strong>Data Protection Officer</strong></p>
+                                <p><strong>Email:</strong> privacy@beatstore.com</p>
+                                <p><strong>Адрес:</strong> г. Екатеринбург, ул. Хохрякова 104, БЦ "SynthMusic"</p>
+                                <p><strong>Телефон:</strong> +7 (929) 202-27-05</p>
+                            </div>
+
+                            <p>Мы стремимся отвечать на все запросы в течение 72 часов.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BeatStore</h3>
+                    <p>Лучшие биты для ваших треков</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="contact.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="help.html">Помощь</a></li>
+                        <li><a href="terms.html">Условия использования</a></li>
+                        <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>Email: hatredbeatz@mail.ru</p>
+                    <p>Телефон: +7 (929) 202-27-05</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BeatStore. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Вход</h3>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Имя</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Пароль</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Зарегистрироваться</button>
+            </form>
+            <p>Уже есть аккаунт? <a href="#" onclick="showLogin()">Войти</a></p>
+        </div>
+    </div>
+
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <!-- Динамически заполняется -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Итого: $<span id="cartTotal">0</span></strong>
+            </div>
+            <button class="btn-primary" onclick="window.location.href='checkout.html'">Оформить заказ</button>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+</html>

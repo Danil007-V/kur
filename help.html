@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!--  Title & Description (SEO) -->
+    <title>Помощь — BeatStore | Руководства и поддержка</title>
+    <meta name="description" content="Как использовать BeatStore: подробные руководства, видео-уроки, советы по работе с битами. Техническая поддержка и помощь новичкам в production.">
+    <meta name="keywords" content="помощь beatstore, как купить биты, руководство по использованию бит, техническая поддержка, обучение production, hatred beatz помощь">
+    <meta name="author" content="BeatStore">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://beatstore.com/help.html">
+
+    <!--  Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Помощь — BeatStore | Руководства и поддержка">
+    <meta property="og:description" content="Подробные руководства по покупке и использованию битов. Советы по production и техническая поддержка.">
+    <meta property="og:url" content="https://beatstore.com/help.html">
+    <meta property="og:image" content="https://beatstore.com/images/help-og.jpg">
+    <meta property="og:site_name" content="BeatStore">
+    <meta property="og:locale" content="ru_RU">
+
+    <!--  Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Помощь BeatStore">
+    <meta name="twitter:description" content="Руководства по работе с битами, советы по production и поддержка пользователей.">
+    <meta name="twitter:image" content="https://beatstore.com/images/help-og.jpg">
+
+    <!--  Фавиконы -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+
+    <!-- 🙌 Стили -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="styles/help.css">
+
+    <!--  Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>BeatStore</h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <a href="catalog.html" class="nav-link">Каталог</a>
+                    <a href="about.html" class="nav-link">О нас</a>
+                    <a href="contact.html" class="nav-link">Контакты</a>
+                </nav>
+                <div class="header-actions">
+                    <div class="cart-icon" onclick="toggleCart()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="m1 1 4 4 2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    <div class="auth-buttons" id="authButtons">
+                        <button class="btn btn-outline" onclick="showLoginModal()">Войти</button>
+                        <button class="btn btn-primary" onclick="showRegisterModal()">Регистрация</button>
+                    </div>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <button class="btn btn-outline" onclick="showProfile()">Профиль</button>
+                        <button class="btn btn-outline" onclick="logout()">Выйти</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="help-hero">
+                <h1>Помощь и поддержка</h1>
+                <p class="hero-subtitle">Найдите ответы на вопросы и научитесь использовать платформу BeatStore максимально эффективно</p>
+            </section>
+
+            <section class="help-content">
+                <div class="help-search">
+                    <div class="search-box">
+                        <input type="text" placeholder="Поиск по руководствам и FAQ..." id="helpSearch">
+                        <button class="btn btn-primary search-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="help-grid">
+                    <!-- Быстрый старт -->
+                    <div class="help-category">
+                        <div class="help-category-header">
+                            <div class="help-icon">🚀</div>
+                            <h2>Быстрый старт</h2>
+                        </div>
+                        <div class="help-article">
+                            <h3>Как начать работу с BeatStore</h3>
+                            <p>Пошаговое руководство для новых пользователей: регистрация, выбор и покупка битов, скачивание файлов.</p>
+                            <a href="#quick-start" class="help-link">Читать руководство →</a>
+                        </div>
+                        <div class="help-article">
+                            <h3>Первый бит: выбор и покупка</h3>
+                            <p>Как ориентироваться в каталоге, слушать превью и совершать первую покупку.</p>
+                            <a href="#first-beat" class="help-link">Читать руководство →</a>
+                        </div>
+                        <div class="help-article">
+                            <h3>Зачем регистрироваться?</h3>
+                            <p>Преимущества аккаунта: сохранение корзины, история покупок, повторные скачивания.</p>
+                            <a href="#why-register" class="help-link">Подробнее →</a>
+                        </div>
+                    </div>
+
+                    <!-- Работа с битами -->
+                    <div class="help-category">
+                        <div class="help-category-header">
+                            <div class="help-icon">🎵</div>
+                            <h2>Работа с битами</h2>
+                        </div>
+                        <div class="help-article">
+                            <h3>Как скачать и открыть бит</h3>
+                            <p>Инструкция по скачиванию, распаковке и работе с файлами битов в популярных DAW.</p>
+                            <a href="#download-beat" class="help-link">Читать руководство →</a>
+                        </div>
+                        <div class="help-article">
+                            <h3>Что такое стволы (stems)?</h3>
+                            <p>Объяснение отдельных треков драмов, баса, мелодии и как их использовать для редактирования.</p>
+                            <a href="#stems-guide" class="help-link">Подробнее →</a>
+                        </div>
+                        <div class="help-article">
+                            <h3>Изменение BPM и тональности</h3>
+                            <p>Советы по speed shifting и pitch shifting без потери качества в разных программах.</p>
+                            <a href="#bpm-change" class="help-link">Читать руководство →</a>
+                        </div>
+                    </div>
+
+                    <!-- Техническая поддержка -->
+                    <div class="help-category">
+                        <div class="help-category-header">
+                            <div class="help-icon">🔧</div>
+                            <h2>Техническая поддержка</h2>
+                        </div>
+                        <div class="help-article">
+                            <h3>Проблемы с оплатой</h3>
+                            <p>Решение типичных проблем с банковскими картами, электронными кошельками и криптой.</p>
+                            <a href="#payment-issues" class="help-link">Решение проблем →</a>
+                        </div>
+                        <div class="help-article">
+                            <h3>Не приходят файлы</h3>
+                            <p>Что делать, если письма с ссылками не приходят или ссылки не работают.</p>
+                            <a href="#files-not-arrived" class="help-link">Решение →</a>
+                        </div>
+                        <div class="help-article">
+                            <h3>Качество звука и совместимость</h3>
+                            <p>Рекомендации по настройке рабочего места и выбору оптимального формата файла.</p>
+                            <a href="#audio-quality" class="help-link">Читать рекомендации →</a>
+                        </div>
+                    </div>
+
+                    <!-- Лицензии и права -->
+                    <div class="help-category">
+                        <div class="help-category-header">
+                            <div class="help-icon">📄</div>
+                            <h2>Лицензии и права</h2>
+                        </div>
+                        <div class="help-article">
+                            <h3>Разница между лицензиями</h3>
+                            <p>Подробное объяснение Standart, Premium, Unlimited и Exclusive лицензий.</p>
+                            <a href="#license-types" class="help-link">Comprar различия →</a>
+                        </div>
+                        <div class="help-article">
+                            <h3>Использование в разных проектах</h3>
+                            <p>Рекомендации по лицензиям для YouTube, Spotify, рекламы, фильмов и игр.</p>
+                            <a href="#usage-rights" class="help-link">Определить лицензию →</a>
+                        </div>
+                        <div class="help-article">
+                            <h3>Распространение и монетизация</h3>
+                            <p>Как правильно применять мета-теги и делиться информацией о лицензии трека.</p>
+                            <a href="#monetization" class="help-link">Рекомендации →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-detailed-guides">
+                    <h2>Подробные руководства</h2>
+                    <div class="guides-list">
+                        <!-- Быстрый старт -->
+                        <div class="guide-section" id="quick-start">
+                            <h3>Быстрый старт на BeatStore</h3>
+                            <div class="guide-steps">
+                                <div class="step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h4>Регистрация аккаунта</h4>
+                                        <p>Нажмите кнопку "Регистрация" в верхнем правом углу. Укажите email, пароль и имя. Подтвердите email по ссылке из письма.</p>
+                                    </div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h4>Изучение каталога</h4>
+                                        <p>Перейдите в раздел "Каталог". Используйте фильтры по жанру и BPM. Прослушайте превью понравившихся битов.</p>
+                                    </div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h4>Выбор и покупка</h4>
+                                        <p>Добавьте бит в корзину, выберите лицензию, перейдите к оплате. Поддерживаются карты и электронные кошельки.</p>
+                                    </div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content">
+                                        <h4>Скачивание файлов</h4>
+                                        <p>После оплаты на email придут ссылки. Скачайте ZIP-архив и распакуйте его на компьютер.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Работа с битами -->
+                        <div class="guide-section" id="download-beat">
+                            <h3>Как скачать и открыть бит</h3>
+                            <p>После покупки вы получаете архив с битами в форматах WAV и MP3. Вот как с ними работать:</p>
+                            <div class="guide-content">
+                                <h4>Содержимое архива:</h4>
+                                <ul>
+                                    <li><strong>Full_Mix.mp3/wav</strong> — полный микс без водяных знаков</li>
+                                    <li><strong>Drums.mp3/wav</strong> — отдельные барабаны</li>
+                                    <li><strong>Bass.mp3/wav</strong> — басовая линия</li>
+                                    <li><strong>Melody.mp3/wav</strong> — мелодия и хуки</li>
+                                    <li><strong>README.txt</strong> — описание и лицензия</li>
+                                </ul>
+                            </div>
+                            <div class="guide-content">
+                                <h4>Работа в популярных DAW:</h4>
+                                <ul>
+                                    <li><strong>FL Studio:</strong> Импортируйте в Playlist или Piano Roll</li>
+                                    <li><strong>Ableton Live:</strong> Перетащите файлы в сессию или Arrangement</li>
+                                    <li><strong>Logic Pro:</strong> Добавьте в Audio track через Import</li>
+                                    <li><strong>Garageband:</strong> Импортируйте в проект как Audio Files</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Лицензии -->
+                        <div class="guide-section" id="license-types">
+                            <h3>Типы лицензий на BeatStore</h3>
+                            <p>Мы предлагаем лицензии разных уровней для различных нужд:</p>
+                            <div class="license-cards">
+                                <div class="license-card basic">
+                                    <h4>Basic License (29$)</h4>
+                                    <ul>
+                                        <li>До 10 000 копий цифрового распространения</li>
+                                        <li>YouTube, Spotify, Apple Music</li>
+                                        <li>Монетизация на платформах</li>
+                                        <li>Личные проекты</li>
+                                        <li>Не для рекламы и фильмов</li>
+                                    </ul>
+                                </div>
+                                <div class="license-card premium">
+                                    <h4>Premium License (49$)</h4>
+                                    <ul>
+                                        <li>До 1 000 000 копий</li>
+                                        <li>Все цифровые платформы</li>
+                                        <li>Реклама и промо</li>
+                                        <li>TV и фильмы (не Голливуд)</li>
+                                        <li>Синхронизация</li>
+                                    </ul>
+                                </div>
+                                <div class="license-card unlimited">
+                                    <h4>Unlimited License (99$)</h4>
+                                    <ul>
+                                        <li>Неограниченное коммерческое использование</li>
+                                        <li>Все медиа форматы</li>
+                                        <li>Брендинг и корпоративные проекты</li>
+                                        <li>Глобальное распространение</li>
+                                        <li>Международные релизы</li>
+                                    </ul>
+                                </div>
+                                <div class="license-card exclusive">
+                                    <h4>Exclusive License (299$+)</h4>
+                                    <ul>
+                                        <li>Полные авторские права</li>
+                                        <li>Удаление бита из продажи</li>
+                                        <li>Перепродажа и sublicensing</li>
+                                        <li>Изменение и remix</li>
+                                        <li>Коммерческие бренды</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-video-section">
+                    <h2>Видео-уроки</h2>
+                    <div class="video-grid">
+                        <div class="video-item">
+                            <div class="video-embed">
+                                <iframe
+                                    width="100%"
+                                    height="200"
+                                    src="https://rutube.ru/embed/dQw4w9WgXcQ/"
+                                    title="Как выбрать правильный бит для вашего трека"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <h4>Как выбрать правильный бит для вашего трека</h4>
+                            <p>Обзор критериев выбора: BPM, тональность, энергия, жанр</p>
+                        </div>
+                        <div class="video-item">
+                            <div class="video-embed">
+                                <iframe
+                                    width="100%"
+                                    height="200"
+                                    src="https://rutube.ru/embed/mMfxI3r_S0o/"
+                                    title="Редактирование бита: работа со стволами"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <h4>Редактирование бита: работа со стволами</h4>
+                            <p>Как использовать отдельные треки для custom сведения в Logic Pro и Ableton</p>
+                        </div>
+                        <div class="video-item">
+                            <div class="video-embed">
+                                <iframe
+                                    width="100%"
+                                    height="200"
+                                    src="https://rutube.ru/embed/YbGNfaW_yqE/"
+                                    title="Что такое лицензии? Авторские права на музыку"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <h4>Что такое лицензии? Авторские права на музыку</h4>
+                            <p>Объяснение прав и ограничений при использовании битов в различных целях</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-contact">
+                    <div class="help-contact-content">
+                        <h2>Нужна дополнительная помощь?</h2>
+                        <p>Наша команда поддержки готова помочь вам с любыми вопросами по работе с платформой и битами.</p>
+                        <div class="contact-options">
+                            <div class="contact-option">
+                                <div class="contact-icon-large">💬</div>
+                                <h3>Онлайн-чат</h3>
+                                <p>Мгновенная консультативная поддержка</p>
+                                <button class="btn btn-outline">Открыть чат</button>
+                            </div>
+                            <div class="contact-option">
+                                <div class="contact-icon-large">📧</div>
+                                <h3>Email поддержка</h3>
+                                <p>Ответ в течение 24 часов</p>
+                                <a href="mailto:support@beatstore.com" class="btn btn-primary">Написать email</a>
+                            </div>
+                            <div class="contact-option">
+                                <div class="contact-icon-large">📚</div>
+                                <h3>База знаний</h3>
+                                <p>Просмотр тематической справки</p>
+                                <a href="faq.html" class="btn btn-outline">Открыть FAQ</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BeatStore</h3>
+                    <p>Лучшие биты для ваших треков</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="contact.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="help.html">Помощь</a></li>
+                        <li><a href="terms.html">Условия использования</a></li>
+                        <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>Email: hatredbeatz@mail.ru</p>
+                    <p>Телефон: +7 (929) 202-27-05</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BeatStore. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Вход</h3>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Имя</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Пароль</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Зарегистрироваться</button>
+            </form>
+            <p>Уже есть аккаунт? <a href="#" onclick="showLogin()">Войти</a></p>
+        </div>
+    </div>
+
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <!-- Динамически заполняется -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Итого: $<span id="cartTotal">0</span></strong>
+            </div>
+            <button class="btn-primary" onclick="window.location.href='checkout.html'">Оформить заказ</button>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/utils.js"></script>
+
+    <script>
+        // Help search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('helpSearch');
+            const searchBtn = document.querySelector('.search-btn');
+
+            searchBtn.addEventListener('click', function() {
+                const query = searchInput.value.toLowerCase();
+                if (query.length > 2) {
+                    // Simple search implementation
+                    const articles = document.querySelectorAll('.help-article h3, .help-article p');
+                    articles.forEach(article => {
+                        const text = article.textContent.toLowerCase();
+                        if (text.includes(query)) {
+                            article.scrollIntoView({ behavior: 'smooth' });
+                            article.style.backgroundColor = '#fff3cd';
+                            setTimeout(() => {
+                                article.style.backgroundColor = '';
+                            }, 2000);
+                        }
+                    });
+                }
+            });
+
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

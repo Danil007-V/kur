@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+        <!--  Заголовок -->
+        <title>Оформление заказа — BeatStore</title>
+    
+        <!--  Описание (для истории браузера / закладок) -->
+        <meta name="description" content="Безопасное оформление заказа на BeatStore: мгновенная доставка битов, криптовалютная оплата, защищённая передача данных.">
+    
+        <!--  ЗАПРЕТ ИНДЕКСАЦИИ (обязательно!) -->
+        <meta name="robots" content="noindex, nofollow">
+        <meta name="googlebot" content="noindex, nofollow">
+    
+        <!-- 🛡 Безопасность -->
+        <meta http-equiv="X-Frame-Options" content="DENY">
+        <meta http-equiv="X-Content-Type-Options" content="nosniff">
+        <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    
+        <!--  Запрет кэширования (чтобы данные не остались в истории) -->
+        <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, private">
+        <meta http-equiv="Pragma" content="no-cache">
+        <meta http-equiv="Expires" content="0">
+    
+        <!--  UX / PWA -->
+        <meta name="theme-color" content="#2563eb">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+        <!--  Фавиконы -->
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
+        <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    
+        <!--  PWA (опционально) -->
+        <link rel="manifest" href="manifest.json">
+    
+        <!--  Стили -->
+        <link rel="stylesheet" href="css/styles.css">
+    
+        <!--  Google Fonts (ИСПРАВЛЕНО: убраны пробелы!) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    </head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><a href="index.html" style="text-decoration: none; color: inherit">BeatStore</a></h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <a href="catalog.html" class="nav-link">Каталог</a>
+                    <a href="about.html" class="nav-link">О нас</a>
+                    <a href="contact.html" class="nav-link">Контакты</a>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="cart-icon" onclick="toggleCart()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="m1 1 4 4 2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    <div class="auth-buttons" id="authButtons">
+                        <button class="btn btn-outline" onclick="showLoginModal()">Войти</button>
+                        <button class="btn btn-primary" onclick="showRegisterModal()">Регистрация</button>
+                    </div>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <button class="btn btn-outline" id="profileLink" onclick="showProfile()">Профиль</button>
+                        <button class="btn btn-outline" id="adminLink" style="display: none;" onclick="goToAdmin()">Админ</button>
+                        <button class="btn btn-outline" onclick="logout()">Выйти</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="checkout-header">
+        <div class="container">
+            <h1>Оформление заказа</h1>
+            <p>Проверка и подтверждение заказа</p>
+        </div>
+    </section>
+
+    <div class="checkout-layout">
+        <div class="container">
+            <div class="checkout-content">
+
+                <!-- Order Summary -->
+                <div class="checkout-section">
+                    <h2>Ваш заказ</h2>
+                    <div class="checkout-items" id="checkoutItems">
+                        <!-- Items will be loaded here -->
+                    </div>
+
+                    <div class="checkout-total">
+                        <div class="total-row">
+                            <span class="total-label">Итого:</span>
+                            <span class="total-amount" id="checkoutTotal">0 $</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkout Form -->
+                <div class="checkout-section">
+                    <h2>Информация для доставки</h2>
+                    <form id="checkoutForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerName">Имя</label>
+                                <input type="text" id="customerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerEmail">Email</label>
+                                <input type="email" id="customerEmail" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Телефон</label>
+                            <input type="tel" id="customerPhone" required placeholder="+7XXXXXXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label for="deliveryMethod">Способ получения</label>
+                            <select id="deliveryMethod" required>
+                                <option value="instant">Мгновенная загрузка (рекомендуется)</option>
+                                <option value="email">Отправка на email</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agreeToTerms" required>
+                                <span class="checkmark"></span>
+                                Я согласен с <a href="#" target="_blank">условиями использования</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full" id="submitOrder">
+                            Оформить заказ
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Payment Information -->
+                <div class="checkout-section">
+                    <h2>Способы оплаты</h2>
+                    <div class="payment-methods">
+                        <div class="payment-method">
+                            <div class="payment-icon">💸</div>
+                            <div class="payment-details">
+                                <h3>Мгновенная оплата</h3>
+                                <p>Оплатите после подтверждения заказа</p>
+                            </div>
+                        </div>
+                        <div class="payment-method">
+                            <div class="payment-icon">🐱</div>
+                            <div class="payment-details">
+                                <h3>CryptoPay</h3>
+                                <p>Оплата криптовалютой (Bitcoin, Ethereum)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar (hidden for checkout, but keep for consistency) -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <button class="close-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <p class="empty-cart">Корзина пуста</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Итого: <span id="cartTotal">0</span> $</strong>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="window.location.href='checkout.html'">
+                Оформить заказ
+            </button>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Вход</h3>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Регистрация</h3>
+                <button class="close-btn" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Имя</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Пароль</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+</html>

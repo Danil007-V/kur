@@ -1,0 +1,293 @@
+/* =================== */
+/* Страница Условий    */
+/* =================== */
+
+.terms-hero {
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.terms-hero h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, var(--text-primary), var(--accent-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.terms-hero p {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Last Updated */
+.last-updated {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 3rem;
+}
+
+.terms-content {
+  padding: 3rem 0;
+}
+
+.terms-sections h2 {
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+/* Terms Sections */
+.terms-sections {
+  margin-bottom: 4rem;
+}
+
+.terms-section {
+  margin-bottom: 3rem;
+  background: var(--bg-primary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.terms-section h3 {
+  background: var(--bg-secondary);
+  padding: 2rem;
+  margin: 0;
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.terms-text {
+  padding: 2rem;
+}
+
+.terms-text p {
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.terms-text ul {
+  padding-left: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.terms-text li {
+  margin-bottom: 0.75rem;
+  position: relative;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.terms-text li::before {
+  content: "•";
+  color: var(--accent-primary);
+  font-weight: bold;
+  position: absolute;
+  left: -1.25rem;
+}
+
+.terms-text .license-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+}
+
+.license-table th,
+.license-table td {
+  padding: 1rem;
+  text-align: left;
+  border: 1px solid var(--border-color);
+}
+
+.license-table th {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.license-table td {
+  color: var(--text-secondary);
+}
+
+.license-table tr:nth-child(even) {
+  background: var(--bg-primary);
+}
+
+.license-table tr:hover {
+  background: var(--bg-tertiary);
+}
+
+.license-highlight {
+  background-color: rgba(255, 85, 34, 0.1) !important;
+  border-left: 4px solid var(--accent-primary);
+}
+
+/* Terms Contact */
+.terms-contact {
+  background: var(--bg-secondary);
+  padding: 4rem 0;
+}
+
+.terms-contact-content {
+  text-align: center;
+}
+
+.terms-contact-content h4 {
+  font-size: 2rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.terms-contact-content p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-methods {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.contact-option-terms {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 2rem;
+  min-width: 250px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.contact-option-terms:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-primary);
+}
+
+.contact-option-terms h5 {
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.contact-option-terms p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-option-terms a,
+.contact-option-terms button {
+  margin-top: auto;
+  text-decoration: none;
+}
+
+/* Highlignted warning boxes */
+.warning-box {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.warning-box h4 {
+  color: #dc2626;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.warning-box p {
+  margin-bottom: 0;
+  color: var(--text-secondary);
+}
+
+.info-box {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.info-box h4 {
+  color: #16a34a;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.info-box p {
+  margin-bottom: 0;
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .terms-hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .terms-hero p {
+    font-size: 1.1rem;
+  }
+
+  .terms-sections h2 {
+    font-size: 2rem;
+  }
+
+  .terms-section h3 {
+    font-size: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .terms-text {
+    padding: 1.5rem;
+  }
+
+  .license-table {
+    font-size: 0.9rem;
+  }
+
+  .license-table th,
+  .license-table td {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .contact-methods {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-option-terms {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .terms-contact-content h4 {
+    font-size: 1.8rem;
+  }
+
+  .terms-contact-content p {
+    font-size: 1.05rem;
+  }
+}

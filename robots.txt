@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+# Block access to admin areas
+Disallow: /admin/
+Disallow: /admin.html
+
+# Block access to sensitive files
+Disallow: /server/
+Disallow: /js/
+Disallow: /css/
+Disallow: /styles/
+Disallow: /public/
+Disallow: *.json
+Disallow: /add-beats-to-supabase.js
+
+# Sitemap
+Sitemap: https://beatstore.com/sitemap.xml
+
+# Crawl delay (optional)
+Crawl-delay: 1

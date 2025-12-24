@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!--  Title & Description (SEO) -->
+    <title>FAQ — BeatStore | Частые вопросы о покупке битов</title>
+    <meta name="description" content="Часто задаваемые вопросы о BeatStore: оплата, лицензии, доставка битов. Ответы на популярные вопросы по работе с платформой. продюсер Hatred.">
+    <meta name="keywords" content="beatstore faq, часто задаваемые вопросы, купить биты, лицензия на биты, оплата битов, prod hatred faq">
+    <meta name="author" content="BeatStore">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://beatstore.com/faq.html">
+
+    <!--  Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="FAQ — BeatStore | Частые вопросы">
+    <meta property="og:description" content="Ответы на популярные вопросы о покупке и использовании битов. Лицензии, оплата, поддержка.">
+    <meta property="og:url" content="https://beatstore.com/faq.html">
+    <meta property="og:image" content="https://beatstore.com/images/faq-og.jpg">
+    <meta property="og:site_name" content="BeatStore">
+    <meta property="og:locale" content="ru_RU">
+
+    <!--  Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="FAQ BeatStore">
+    <meta name="twitter:description" content="Частые вопросы о работе с битами, лицензиями и покупками на BeatStore.">
+    <meta name="twitter:image" content="https://beatstore.com/images/faq-og.jpg">
+
+    <!--  Фавиконы -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+
+    <!-- 🙌 Стили -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="styles/faq.css">
+
+    <!--  Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>BeatStore</h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <a href="catalog.html" class="nav-link">Каталог</a>
+                    <a href="about.html" class="nav-link">О нас</a>
+                    <a href="contact.html" class="nav-link">Контакты</a>
+                </nav>
+                <div class="header-actions">
+                    <div class="cart-icon" onclick="toggleCart()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="m1 1 4 4 2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    <div class="auth-buttons" id="authButtons">
+                        <button class="btn btn-outline" onclick="showLoginModal()">Войти</button>
+                        <button class="btn btn-primary" onclick="showRegisterModal()">Регистрация</button>
+                    </div>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <button class="btn btn-outline" onclick="showProfile()">Профиль</button>
+                        <button class="btn btn-outline" onclick="logout()">Выйти</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="faq-hero">
+                <h1>Часто задаваемые вопросы</h1>
+                <p class="hero-subtitle">Нашли ответы на все популярные вопросы о нашей платформе и купленных битах</p>
+            </section>
+
+            <section class="faq-content">
+                <div class="faq-categories">
+                    <div class="category-tabs">
+                        <button class="category-tab active" data-category="general">Общие вопросы</button>
+                        <button class="category-tab" data-category="purchase">Покупка и оплата</button>
+                        <button class="category-tab" data-category="license">Лицензии</button>
+                        <button class="category-tab" data-category="technical">Технические вопросы</button>
+                        <button class="category-tab" data-category="account">Аккаунт и профиль</button>
+                    </div>
+                </div>
+
+                <div class="faq-questions">
+                    <!-- Общие вопросы -->
+                    <div class="faq-category active" id="general">
+                        <h2>Общие вопросы</h2>
+                        <div class="faq-accordion">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Что такое BeatStore?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>BeatStore — это современная цифровая платформа для продажи музыкальных битов от российских продюсеров. Мы предоставляем качественные инструменталы для создания музыки в различных жанрах от хип-хопа до поп-музыки.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Кто создает биты на платформе?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Биты создаются профессиональными продюсерами, в том числе Hatred (основатель платформы). В каталоге представлены работы проверенных производителей с отличной репутацией в музыкальной индустрии.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Можно ли прослушать бит перед покупкой?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Да, на каждом бите в каталоге размещено 15-30 секундное превью в MP3 формате. Полная версия доступна только после покупки. Превью содержит водяной знак, который отсутствует в оригинале.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>В каком жанре работают ваши продюсеры?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Мы предлагаем биты в разнообразных жанрах: Hip-Hop, Trap, R&B, Pop, Reggaeton, и многие другие. Каждый бит сопровождается метаданными с указанием жанра, BPM и тональности.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Покупка и оплата -->
+                    <div class="faq-category" id="purchase">
+                        <h2>Покупка и оплата</h2>
+                        <div class="faq-accordion">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Какие способы оплаты доступны?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Мы принимаем оплату через банковские карты (Visa, MasterCard, МИР), электронные кошельки (ЮMoney, QIWI) и криптовалюту. Все платежи защищены современными методами шифрования.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>В какой валюте происходит оплата?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Все цены указаны в долларах США. Валютный перевод происходит автоматически по курсу платежной системы на момент покупки.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Что происходит после оплаты?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>После успешной оплаты на ваш email приходят ссылки на скачивание файлов и лицензионное соглашение. Обычно обработка занимает не более 5 минут, но в пиковые часы может занять до 1 часа.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Можно ли вернуть бит после покупки?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Возврат средств возможен в течение 24 часов при технических проблемах с файлами. Для возврата свяжитесь с поддержкой и предоставьте номер заказа. В обычных ситуациях возврат не производится.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Лицензии -->
+                    <div class="faq-category" id="license">
+                        <h2>Лицензии</h2>
+                        <div class="faq-accordion">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Какие типы лицензий предлагаются?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>
+                                        <strong>Standart License:</strong> базовая лицензия для коммерческого использования (до 10 000 копий)<br>
+                                        <strong>Premium License:</strong> расширенная лицензия для больших тиражей (до 1 млн копий)<br>
+                                        <strong>Unlimited License:</strong> неограниченная коммерческая лицензия<br>
+                                        <strong>Exclusive License:</strong> эксклюзивные права на бит (бит удаляется из продажи)
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Что разрешает базовая лицензия?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Базовая лицензия позволяет использовать бит в коммерческих треках для распространения через YouTube, Spotify и другие платформы с ограничением тиража до 10 000 копий.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Можно ли использовать бит в рекламе?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Да, с соответствующей лицензией бит можно использовать в рекламе, фильмах, играх и других коммерческих проектах. Для крупных брендов рекомендуем Premium или Unlimited лицензию.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Включаются ли стволы (stems) в покупку?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>При покупке бит поставляется в виде полного микса + отдельных стволов (drums, bass, melody, etc.) для профессионального сведения. Все файлы в высоком качестве WAV.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Технические вопросы -->
+                    <div class="faq-category" id="technical">
+                        <h2>Технические вопросы</h2>
+                        <div class="faq-accordion">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Какие форматы файлов предоставляются?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Каждый бит поставляется в двух форматах:<br>
+                                    - WAV (24-bit, 44.1kHz) — рекомендуется для профессионального сведения<br>
+                                    - MP3 (320kbps) — для быстрого использования</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Как скачать купленный бит?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>После оплаты на email приходит письмо со ссылками на скачивание. Ссылки активны 7 дней. Если не получается скачать, свяжитесь с поддержкой для повторной отправки.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Можно ли получить бит в другом BPM или тональности?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Мы предлагаем биты в фиксированном BPM и тональности, указанными в описании. Для customization (изменение ключей, стилей) обращайтесь в поддержку — мы поможем связаться с продюсером.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Есть ли поддержка семплеров?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Большинство битов совместимы с популярными DAW (FL Studio, Ableton Live, Logic Pro) и работоспособны в Kontakt, Battery и других семплерах.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Аккаунт и профиль -->
+                    <div class="faq-category" id="account">
+                        <h2>Аккаунт и профиль</h2>
+                        <div class="faq-accordion">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Зачем нужен аккаунт на сайте?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Регистрация позволяет отслеживать покупки, скачивать файлы, хранить избранное и получать уведомления о новых релизах. Также регистрация требуется для некоторых лицензионных соглашений.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Где посмотреть историю покупок?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>История покупок доступна в вашем профиле в разделе "Покупки". Там вы можете скачать файлы повторно, просмотреть детальную информацию о заказах и квитанции.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Как изменить email или пароль?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>В разделе "Настройки" профиля вы можете изменить email, пароль и другие личные данные. Для изменения почты требуется подтверждение на старый адрес.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h3>Можно ли удалить аккаунт?</h3>
+                                    <div class="faq-toggle">+</div>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Да, вы можете удалить аккаунт в настройках профиля. При удалении доступ к купленным битам сохраняется, но вы потеряете историю покупок и избранное.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-support">
+                    <h3>Не нашли ответ на свой вопрос?</h3>
+                    <p>Свяжитесь с нашей поддержкой — мы с радостью поможем!</p>
+                    <a href="contact.html" class="btn btn-primary">Написать в поддержку</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BeatStore</h3>
+                    <p>Лучшие биты для ваших треков</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="contact.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="help.html">Помощь</a></li>
+                        <li><a href="terms.html">Условия использования</a></li>
+                        <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>Email: hatredbeatz@mail.ru</p>
+                    <p>Телефон: +7 (929) 202-27-05</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BeatStore. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Вход</h3>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Имя</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Пароль</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Зарегистрироваться</button>
+            </form>
+            <p>Уже есть аккаунт? <a href="#" onclick="showLogin()">Войти</a></p>
+        </div>
+    </div>
+
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <!-- Динамически заполняется -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Итого: $<span id="cartTotal">0</span></strong>
+            </div>
+            <button class="btn-primary" onclick="window.location.href='checkout.html'">Оформить заказ</button>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/utils.js"></script>
+
+    <script>
+        // FAQ Accordion functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const toggle = item.querySelector('.faq-toggle');
+
+                question.addEventListener('click', () => {
+                    // Close all other items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                            otherItem.querySelector('.faq-toggle').textContent = '+';
+                        }
+                    });
+
+                    // Toggle current item
+                    item.classList.toggle('active');
+                    toggle.textContent = item.classList.contains('active') ? '-' : '+';
+                });
+            });
+
+            // Category tabs
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const categories = document.querySelectorAll('.faq-category');
+
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+                    categories.forEach(c => c.classList.remove('active'));
+
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+                    const categoryId = tab.getAttribute('data-category');
+                    document.getElementById(categoryId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

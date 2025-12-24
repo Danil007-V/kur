@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+
+        <title>О нас — BeatStore | Продюсер Hatred (биты для Devilin, MXRBLE, Shadyy)</title>
+        <meta name="description" content="BeatStore — платформа продюсера Hatred из Екатеринбурга. Создаём биты для Devilin, MXRBLE, Shadyy, Baby Paris, Oakland, KAKS, 2closedeyes, Turik Tears и др. 10 000+ инструменталов.">
+        <meta name="keywords" content="beatstore о нас, hatred beatz, продюсер екатеринбург, биты для devilin, mxrble, shadyy, baby paris, oakland, kaks, turik tears, 2closedeyes">
+        <meta name="author" content="BeatStore">
+        <meta name="robots" content="index, follow">
+        <link rel="canonical" href="https://beatstore.com/about.html">
+    
+
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="О нас — BeatStore | Продюсер Hatred">
+        <meta property="og:description" content="Биты для Devilin, MXRBLE, Shadyy, Baby Paris, Oakland и др. Основатель — Данил Власов (Hatred), Екатеринбург.">
+        <meta property="og:url" content="https://beatstore.com/about.html">
+        <meta property="og:image" content="https://beatstore.com/images/about-og.jpg">
+        <meta property="og:image:alt" content="Команда BeatStore. Продюсер Hatred с артистами: Devilin, MXRBLE, Shadyy">
+        <meta property="og:site_name" content="BeatStore">
+        <meta property="og:locale" content="ru_RU">
+    
+
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="О нас — BeatStore | Биты для Devilin, MXRBLE, Shadyy">
+        <meta name="twitter:description" content="Продюсер Hatred (Екатеринбург). Работы с Devilin, MXRBLE, Shadyy, Baby Paris, Oakland, KAKS, 2closedeyes, Turik Tears и др.">
+        <meta name="twitter:image" content="https://beatstore.com/images/about-og.jpg">
+    
+
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
+        <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+        <link rel="manifest" href="manifest.json">
+        <meta name="theme-color" content="#2563eb">
+    
+
+        <meta http-equiv="X-Content-Type-Options" content="nosniff">
+        <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    
+
+        <link rel="stylesheet" href="./css/styles.css">
+        <link rel="stylesheet" href="./styles/about.css">
+    
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "BeatStore",
+          "url": "https://beatstore.com",
+          "logo": "https://beatstore.com/images/logo.png",
+          "description": "Платформа по продаже битов от продюсера Hatred (Данил Власов). Работы с Devilin, MXRBLE, Shadyy, Baby Paris и др.",
+          "founder": {
+            "@type": "Person",
+            "name": "Данил Власов",
+            "alternateName": "Hatred",
+            "jobTitle": "Основатель и главный продюсер",
+            "worksFor": "BeatStore"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Екатеринбург",
+            "addressCountry": "RU"
+          },
+          "sameAs": [
+            "https://vk.com/prodhatred",
+            "https://t.me/hatredbeatz",
+            "https://www.instagram.com/prod.hatred"
+          ]
+        }
+        </script>
+    </head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>BeatStore</h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <a href="catalog.html" class="nav-link">Каталог</a>
+                    <a href="about.html" class="nav-link active">О нас</a>
+                    <a href="contact.html" class="nav-link">Контакты</a>
+                </nav>
+                <div class="mobile-menu" id="mobileMenu">
+                    <nav class="nav">
+                        <a href="index.html" class="nav-link" onclick="closeMobileMenu()">Главная</a>
+                        <a href="catalog.html" class="nav-link" onclick="closeMobileMenu()">Каталог</a>
+                        <a href="about.html" class="nav-link active" onclick="closeMobileMenu()">О нас</a>
+                        <a href="contact.html" class="nav-link" onclick="closeMobileMenu()">Контакты</a>
+                    </nav>
+                </div>
+                <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+                <div class="header-actions">
+                    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <div class="cart-icon" onclick="toggleCart()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="m1 1 4 4 2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    <div class="auth-buttons" id="authButtons">
+                        <button class="btn btn-outline" onclick="showLoginModal()">Войти</button>
+                        <button class="btn btn-primary" onclick="showRegisterModal()">Регистрация</button>
+                    </div>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <button class="btn btn-outline" onclick="showProfile()">Профиль</button>
+                        <button class="btn btn-outline" onclick="logout()">Выйти</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="about-hero">
+                <h1>О BeatStore</h1>
+                <p class="hero-subtitle">Мы создаем будущее музыкальной индустрии, предоставляя артистам и продюсерам лучшие инструменты для творчества</p>
+            </section>
+
+            <section class="about-content">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2>Наша миссия</h2>
+                        <p>BeatStore — это платформа, созданная музыкантами для музыкантов. Мы понимаем, как важно найти идеальный бит для вашего трека, и стремимся сделать этот процесс максимально простым и удобным.</p>
+                        
+                        <p>Наша команда состоит из опытных продюсеров, звукорежиссеров и разработчиков, которые работают над тем, чтобы предоставить вам доступ к высококачественным битам в различных жанрах.</p>
+
+                        <h3>Что мы предлагаем:</h3>
+                        <ul>
+                            <li>Более 10,000 уникальных битов</li>
+                            <li>Высокое качество звука (Mp3, Wav, Trackout)</li>
+                            <li>Различные лицензии для любых целей</li>
+                            <li>Постоянное обновление каталога</li>
+                            <li>Поддержка начинающих артистов</li>
+                        </ul>
+                    </div>
+                    <div class="about-image">
+                        <img src="/public/a2068d0b-076c-4e42-914f-ea139a6c4166.jpg" alt="Музыкальная студия">
+                    </div>
+                </div>
+            </section>
+
+            <section class="team-section">
+                <h2>Наша команда</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="/public/fa80f4a3-1952-441f-977b-32d6fcb66739.jpg" alt="Данил Власов">
+                        </div>
+                        <h3>Данил Власов</h3>
+                        <p>Основатель и главный продюсер</p>
+                        <p>15+ лет опыта в музыкальной индустрии</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="/public/bf937e04-5b91-4f74-9961-2a30842a9889.jpg" alt="Александр Шакиров">
+                        </div>
+                        <h3>Александр Шакиров</h3>
+                        <p>Звукорежиссер</p>
+                        <p>Специалист по мастерингу и сведению</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="/public/87465af9-6091-4753-9016-48476c87bf37.jpg" alt="Данил Власов/Алексей Чекунов">
+                        </div>
+                        <h3>Данил Власов/Алексей Чекунов</h3>
+                        <p>Ведущий разработчик</p>
+                        <p>Создатель платформы BeatStore</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="values-section">
+                <h2>Наши ценности</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">🎵</div>
+                        <h3>Качество</h3>
+                        <p>Мы тщательно отбираем каждый бит, чтобы гарантировать высочайшее качество звука</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🤝</div>
+                        <h3>Сообщество</h3>
+                        <p>Мы строим сообщество творческих людей, где каждый может найти поддержку и вдохновение</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🚀</div>
+                        <h3>Инновации</h3>
+                        <p>Мы постоянно развиваемся и внедряем новые технологии для улучшения пользовательского опыта</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">💎</div>
+                        <h3>Доступность</h3>
+                        <p>Мы делаем качественную музыку доступной для артистов любого уровня</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BeatStore</h3>
+                    <p>Лучшие биты для ваших треков</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="contact.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="help.html">Помощь</a></li>
+                        <li><a href="terms.html">Условия использования</a></li>
+                        <li><a href="privacy.html">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>Email: hatredbeatz@mail.ru</p>
+                    <p>Телефон: +7 (929) 202-27-05</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BeatStore. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Вход</h3>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Имя</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Пароль</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Зарегистрироваться</button>
+            </form>
+            <p>Уже есть аккаунт? <a href="#" onclick="showLogin()">Войти</a></p>
+        </div>
+    </div>
+
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-content" id="cartContent">
+
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Итого: $<span id="cartTotal">0</span></strong>
+            </div>
+            <button class="btn-primary" onclick="window.location.href='checkout.html'">Оформить заказ</button>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+      function toggleMobileMenu() {
+        const menu = document.getElementById('mobileMenu');
+        const overlay = document.getElementById('mobileOverlay');
+        const hamburger = document.getElementById('hamburger');
+        menu.classList.toggle('open');
+        overlay.classList.toggle('active');
+        hamburger.classList.toggle('active');
+      }
+
+      function closeMobileMenu() {
+        const menu = document.getElementById('mobileMenu');
+        const overlay = document.getElementById('mobileOverlay');
+        const hamburger = document.getElementById('hamburger');
+        menu.classList.remove('open');
+        overlay.classList.remove('active');
+        hamburger.classList.remove('active');
+      }
+    </script>
+</body>
+</html>

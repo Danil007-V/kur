@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>404 — Страница не найдена | BeatStore</title>
+    <meta name="description" content="Страница не найдена. Вернитесь на главную страницу BeatStore и найдите нужные биты для ваших треков.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="error-page">
+        <div class="container">
+            <div class="error-content">
+                <h1 class="error-code">404</h1>
+                <h2 class="error-title">Страница не найдена</h2>
+                <p class="error-description">К сожалению, запрашиваемая страница не существует или была перемещена.</p>
+                <div class="error-actions">
+                    <a href="index.html" class="btn btn-primary">Вернуться на главную</a>
+                    <a href="catalog.html" class="btn btn-outline">Перейти в каталог</a>
+                </div>
+                <div class="error-search">
+                    <p>Или воспользуйтесь поиском:</p>
+                    <form action="catalog.html" method="get">
+                        <input type="text" name="q" placeholder="Поиск битов..." required>
+                        <button type="submit" class="btn btn-outline">Найти</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .error-content {
+            text-align: center;
+            max-width: 600px;
+        }
+        .error-code {
+            font-size: 8rem;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .error-title {
+            font-size: 2.5rem;
+            margin: 1rem 0;
+        }
+        .error-description {
+            font-size: 1.2rem;
+            margin: 2rem 0;
+            opacity: 0.9;
+        }
+        .error-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        .error-search {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        .error-search form {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .error-search input {
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 5px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            min-width: 200px;
+        }
+        .error-search input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 6rem;
+            }
+            .error-title {
+                font-size: 2rem;
+            }
+            .error-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            .error-search form {
+                flex-direction: column;
+                align-items: center;
+            }
+            .error-search input {
+                min-width: 250px;
+            }
+        }
+    </style>
+</body>
+</html>
